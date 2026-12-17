@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Страхування вантажів, відповідальності перевізника та складських ризиків. Регресні вимоги та межі відповідальності перевізника за CMR.">
+  <meta name="description" content="Страхування вантажів, відповідальності перевізника, експедитора й оператора складу. Підбір покриття під вашу роль, вичитка договорів, супровід полісу і допомога з виплатою при збитку.">
   <meta name="theme-color" content="#142a46">
   <title>Страхування логістики — Страхове бюро «Компаньйон»</title>
   <link rel="icon" href="presentation-assets/companion-logo.png">
@@ -19,6 +19,58 @@
     /* Сторінка зібрана на nh.css / nh-pages.css. */
     html{scroll-padding-top:120px}
     body.logistics-page{background:#F6F5F0}
+    /* Логістика: ролі, вичитка, супровід, команда */
+    .lg-roles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .lg-role{position:relative;background:var(--nh-paper);border:1px solid var(--nh-line);border-radius:24px;padding:26px 24px 22px;display:flex;flex-direction:column;gap:12px;transition:transform .45s var(--nh-ease),box-shadow .45s,border-color .45s}
+    .lg-role:hover{transform:translateY(-6px);box-shadow:0 28px 50px -30px rgba(14,26,51,.4);border-color:rgba(14,26,51,.22)}
+    .lg-ico{width:56px;height:56px;border-radius:16px;background:var(--nh-ink);color:var(--nh-lime);display:grid;place-items:center;margin-bottom:8px;transition:transform .45s var(--nh-ease)}
+    .lg-ico svg{width:28px;height:28px}
+    .lg-role:hover .lg-ico{transform:rotate(-6deg) scale(1.06)}
+    .lg-n{position:absolute;top:26px;right:24px;font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--nh-muted)}
+    .lg-role h3{font-size:21px;line-height:1.2}
+    .lg-role h3 small{display:block;font-size:14px;font-weight:500;color:var(--nh-muted);margin-top:4px;line-height:1.35}
+    .lg-role p{color:var(--nh-muted);font-size:15px;flex:1}
+    .lg-pol{display:flex;align-items:flex-start;gap:10px;padding-top:14px;border-top:1px dashed rgba(14,26,51,.18);font-size:13.5px;font-weight:600;line-height:1.35;color:var(--nh-ink)}
+    .lg-pol::before{content:"";flex:0 0 8px;height:8px;margin-top:5px;border-radius:50%;background:var(--nh-lime);box-shadow:0 0 0 3px rgba(196,240,107,.4)}
+    .lg-role .nh-link{font-size:14px;margin-top:-2px}
+    .lg-result{display:flex;align-items:center;gap:16px;margin-top:22px;background:var(--nh-ink);color:#fff;border-radius:22px;padding:20px 26px;font-size:16.5px;line-height:1.45}
+    .lg-result::before{content:"";flex:0 0 40px;height:40px;border-radius:50%;background:var(--nh-lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E1A33' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/18px no-repeat}
+    .lg-result b{color:var(--nh-lime);font-weight:600}
+    .lg-pit{gap:10px}
+    .lg-pit li{background:var(--nh-paper);border:1px solid var(--nh-line);border-radius:16px;padding:14px 16px;font-size:15.5px;line-height:1.45;transition:border-color .3s,transform .3s var(--nh-ease)}
+    .lg-pit li:hover{border-color:rgba(14,26,51,.25);transform:translateX(4px)}
+    .lg-split-img{position:relative}
+    .lg-badge{position:absolute;left:18px;bottom:18px;right:18px;max-width:330px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 18px 40px -20px rgba(14,26,51,.45)}
+    .lg-badge strong{font-size:40px;line-height:1;font-weight:700;color:var(--nh-ink);letter-spacing:-.02em}
+    .lg-badge span{font-size:14px;line-height:1.35;color:var(--nh-muted)}
+    .lg-fico{width:46px;height:46px;border-radius:14px;background:var(--nh-lime);color:var(--nh-ink);display:grid;place-items:center}
+    .lg-fico svg{width:22px;height:22px}
+    #suprovid .nh-fact{transition:transform .45s var(--nh-ease),box-shadow .45s}
+    #suprovid .nh-fact:hover{transform:translateY(-5px);box-shadow:0 26px 48px -30px rgba(14,26,51,.38)}
+    .lg-duo{display:grid;grid-template-columns:1fr 1.25fr;gap:18px}
+    .lg-duo > div{border-radius:26px;padding:clamp(26px,3vw,38px);display:flex;flex-direction:column;gap:12px}
+    .lg-dms{background:var(--nh-paper);border:1px solid var(--nh-line)}
+    .lg-dms h3,.lg-cta h3{font-size:clamp(22px,2.2vw,28px);line-height:1.2}
+    .lg-dms p{color:var(--nh-muted);font-size:16px;flex:1}
+    .lg-cta{background:var(--nh-ink);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+    .lg-cta::after{content:"";position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(196,240,107,.32),rgba(196,240,107,0) 70%);z-index:-1}
+    .lg-cta .lg-big{font-size:clamp(54px,6vw,80px);line-height:.9;font-weight:700;color:var(--nh-lime);letter-spacing:-.03em}
+    .lg-cta .lg-big small{font-size:.3em;font-weight:600;letter-spacing:0;margin-left:8px;color:#fff}
+    .lg-cta p{color:rgba(255,255,255,.78);font-size:16px;flex:1;max-width:46ch}
+    .lg-cta .nh-btn{align-self:flex-start;background:var(--nh-lime);color:var(--nh-ink);margin-top:8px}
+    .lg-cta .nh-btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(196,240,107,.7)}
+    @media (max-width:1100px){.lg-roles{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:860px){.lg-duo{grid-template-columns:1fr}}
+    @media (max-width:640px){.lg-roles{grid-template-columns:1fr}.lg-result{align-items:flex-start}}
+    .lg-out{background:var(--nh-lime);color:var(--nh-ink);padding:clamp(56px,7vw,100px) 0;position:relative;overflow:hidden;isolation:isolate}
+    .lg-out::after{content:"";position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;border:70px solid rgba(14,26,51,.06);z-index:-1}
+    .lg-out .nh-num{color:rgba(14,26,51,.6)}
+    .lg-out h2{font-size:clamp(30px,4vw,54px);line-height:1.08;max-width:20ch;letter-spacing:-.02em}
+    .lg-out h2 em.nh-s{color:var(--nh-ink)}
+    .lg-out p{font-size:clamp(16px,1.4vw,19px);line-height:1.5;max-width:60ch;margin-top:22px;color:rgba(14,26,51,.8)}
+    .lg-out ul{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+    .lg-out li{background:var(--nh-ink);color:#fff;border-radius:999px;padding:10px 16px;font-size:14.5px;font-weight:600}
+    .lg-out li::before{content:"✓";color:var(--nh-lime);margin-right:8px}
   </style>
 </head>
 <body class="business-page logistics-page">
@@ -51,6 +103,22 @@
         </div>
       </div>
     </section>
+    <section class="nh-sec" id="pokryttia" aria-labelledby="fit-title">
+      <div class="nh-wrap">
+        <div class="nh-head">
+          <div><span class="nh-num nh-rv">Підбір покриття</span><h2 id="fit-title" class="nh-rv nh-d1">Підбираємо найкраще покриття <em class="nh-s">під вашу роль у ланцюгу перевезення.</em></h2></div>
+          <p class="nh-lead nh-rv nh-d2">Одна компанія буває і перевізником, і експедитором, і власником вантажу, і оператором складу — залежно від договору. Від ролі залежить, що саме страхувати, а за що платити не потрібно.</p>
+        </div>
+        <div class="lg-roles">
+          <article class="lg-role nh-rv"><span class="lg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2z"/><path d="M14 9h4.5L22 12.5V16h-8"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg></span><span class="lg-n">01</span><h3>Перевізник</h3><p>Відповідальність перед замовником за втрату, пошкодження чи прострочення доставки — у межах CMR або внутрішніх правил перевезень. Перевіряємо, чи покрито всі ваші маршрути, причепи й водіїв.</p><span class="lg-pol">Відповідальність перевізника, зокрема за CMR</span></article>
+          <article class="lg-role nh-rv nh-d1"><span class="lg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span><span class="lg-n">02</span><h3>Експедитор</h3><p>Відповідальність за організацію перевезення, вибір перевізника та помилки в документах. Окремо дивимося, що буде, якщо збиток стався у залученого субпідрядника.</p><span class="lg-pol">Відповідальність експедитора</span></article>
+          <article class="lg-role nh-rv nh-d2"><span class="lg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><span class="lg-n">03</span><h3>Власник вантажу<small>або той, хто страхує вантаж для клієнта</small></h3><p>Страхування самого товару «від складу до складу». Працює навіть тоді, коли перевізник не винен або його відповідальність обмежена лімітом за вагою.</p><span class="lg-pol">Страхування вантажу (карго)</span></article>
+          <article class="lg-role nh-rv nh-d3"><span class="lg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8M7 17h10"/></svg></span><span class="lg-n">04</span><h3>Оператор складу</h3><p>Відповідальність за товар клієнтів на зберіганні, майно складу і вимоги орендарів. Розбираємо договори зберігання та оренди, щоб не платити двічі за один ризик і не залишити дірку.</p><span class="lg-pol">Відповідальність оператора складу</span><a class="nh-link" href="#sklad">Подивитися ризики на складі ↑</a></article>
+        </div>
+        <p class="lg-result nh-rv"><span><b>Результат:</b> програма, у якій кожен ризик закритий один раз — без «зайвих» полісів і без зон, за які ніхто не відповідає.</span></p>
+      </div>
+    </section>
+
 
     <section class="wh-hero wh-embed" id="sklad" aria-labelledby="roles-title">
       <div class="nh-wrap">
@@ -172,11 +240,82 @@
           <div class="nh-step nh-rv nh-d1"><span class="nh-dot" aria-hidden="true"></span><b>02</b><h3>Програма страхування</h3><p>Описуємо, що має бути покрито, з якими лімітами й винятками, і що для вас критично.</p></div>
           <div class="nh-step nh-rv nh-d2"><span class="nh-dot" aria-hidden="true"></span><b>03</b><h3>Тендер</h3><p>Виходимо на страхові та перестрахові компанії, для яких ваш ризик релевантний. Складські ризики беруть не всі.</p></div>
           <div class="nh-step nh-rv nh-d3"><span class="nh-dot" aria-hidden="true"></span><b>04</b><h3>Перевірка договору</h3><p>Звіряємо остаточний текст із домовленостями до підписання — саме тут з’являється більшість неприємних сюрпризів.</p></div>
-          <div class="nh-step nh-rv nh-d3"><span class="nh-dot" aria-hidden="true"></span><b>05</b><h3>Супровід і врегулювання</h3><p>Ведемо договір увесь строк дії та супроводжуємо збитки, включно з регресними вимогами.</p></div>
+          <div class="nh-step nh-rv nh-d3"><span class="nh-dot" aria-hidden="true"></span><b>05</b><h3>Супровід і врегулювання</h3><p>Ведемо договір увесь строк дії та супроводжуємо збитки, включно з регресними вимогами.</p><p style="margin-top:10px"><a class="nh-link" href="#suprovid">Що входить у супровід ↓</a></p></div>
         </div>
         <p class="nh-note">Розміщення складських ризиків складніше за типове корпоративне страхування: учасників багато, можлива сума збитку сягає вартості всього комплексу, а частина страхових компаній такі об’єкти не приймає. Конкретні ризики, ліміти, франшизи та виключення визначаються програмою і договором страхування. Вибір страхової компанії залишається за вами — ми показуємо ринок і пояснюємо відмінності.</p>
       </div>
     </section>
+    <section class="nh-sec" id="dogovir" aria-labelledby="pitfalls-title" style="padding-top:0">
+      <div class="nh-wrap nh-split">
+        <div class="nh-split-txt">
+          <span class="nh-num nh-rv">Вичитка договорів</span>
+          <h2 id="pitfalls-title" class="nh-rv nh-d1">Підводні камені знаходимо <em class="nh-s">до підписання.</em></h2>
+          <p class="nh-rv nh-d2">Читаємо і страховий договір, і ваші договори із замовниками та перевізниками. Найчастіше питання виникають тут:</p>
+          <ul class="nh-checks lg-pit nh-rv nh-d2">
+            <li>Договір із замовником вимагає більше, ніж покриває поліс: повну вартість вантажу, штрафи, прострочення.</li>
+            <li>Перевезення за генеральним договором треба декларувати — незадеклароване може залишитися без покриття.</li>
+            <li>Умови стоянки, охорони та маршруту, за порушення яких страховик може відмовити в крадіжці.</li>
+            <li>Строки повідомлення про збиток і перелік документів, які треба зібрати на місці.</li>
+            <li>Чи діє покриття, коли вантаж везе залучений перевізник, а не ваша машина.</li>
+            <li>Воєнні ризики й територія дії — що саме погоджено, а що ні.</li>
+          </ul>
+        </div>
+        <div class="nh-split-img lg-split-img nh-rv nh-d1"><img src="presentation-assets/logistics/complex.jpg" alt="" loading="lazy" width="1168" height="880"><div class="lg-badge"><strong>6</strong><span>пунктів, які перевіряємо в кожному договорі ще до підпису</span></div></div>
+      </div>
+    </section>
+
+    <section class="nh-sec" id="suprovid" aria-labelledby="service-title">
+      <div class="nh-wrap">
+        <div class="nh-head">
+          <div><span class="nh-num nh-rv">05 / Супровід</span><h2 id="service-title" class="nh-rv nh-d1">Після підписання поліс <em class="nh-s">ведемо ми.</em></h2></div>
+          <p class="nh-lead nh-rv nh-d2">Так само, як ми роками супроводжуємо корпоративне медичне страхування: одна команда відповідає за ваш договір увесь строк його дії.</p>
+        </div>
+        <div class="nh-facts">
+          <article class="nh-fact nh-rv"><span class="lg-fico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><h3>Стежимо за кожним збитком</h3><p>Ведемо реєстр усіх подій: що сталося, на якому етапі розгляд, скільки виплачено. Бачимо, де збитки повторюються, і підказуємо, як їх зменшити.</p></article>
+          <article class="nh-fact nh-rv nh-d1"><span class="lg-fico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><h3>Нагадуємо про платежі й строки</h3><p>Чергові внески, декларування перевезень, продовження договору — нагадуємо заздалегідь, щоб покриття не зупинилося через пропущену дату.</p></article>
+          <article class="nh-fact nh-rv nh-d2"><span class="lg-fico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></span><h3>Підтвердження для замовників</h3><p>Допомагаємо швидко отримати від страховика документи про покриття, коли їх просить замовник або тендер.</p></article>
+          <article class="nh-fact nh-rv"><span class="lg-fico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></span><h3>Зміни в програмі</h3><p>Новий маршрут, склад, тип вантажу чи великий клієнт — узгоджуємо зміни зі страховиком до того, як вони стануть ризиком.</p></article>
+          <article class="nh-fact nh-rv nh-d1"><span class="lg-fico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h3>Огляд перед продовженням</h3><p>За місяць до кінця договору показуємо картину року: збитки, виплати, що змінилося в операції — і з цим виходимо на ринок.</p></article>
+          <article class="nh-fact nh-rv nh-d2"><span class="lg-fico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><h3>Одна точка входу</h3><p>Ваш менеджер, логісти й бухгалтерія пишуть одній людині, яка знає ваш договір, а не шукають контакти в полісі.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="nh-sec nh-dark" id="zbytok" aria-labelledby="claims-title">
+      <div class="nh-wrap">
+        <div class="nh-head">
+          <div><span class="nh-num nh-rv">Коли стався збиток</span><h2 id="claims-title" class="nh-rv nh-d1">Допомагаємо отримати виплату швидко і <em class="nh-s" style="color:var(--nh-lime)">в повному обсязі.</em></h2></div>
+          <p class="nh-lead nh-rv nh-d2">Найбільше грошей втрачається в перші години: не той акт, немає відмітки в CMR, пропущений строк повідомлення. Тому підключаємося одразу.</p>
+        </div>
+        <div class="nh-steps nh-4">
+          <div class="nh-rail" aria-hidden="true"><i></i></div>
+          <div class="nh-step nh-rv"><span class="nh-dot" aria-hidden="true"></span><b>01</b><h3>Перші кроки на місці</h3><p>Пояснюємо водію чи складу, що зафіксувати: фото, акт, відмітки в накладній, повідомлення страховика в строк.</p></div>
+          <div class="nh-step nh-rv nh-d1"><span class="nh-dot" aria-hidden="true"></span><b>02</b><h3>Пакет документів</h3><p>Збираємо й перевіряємо документи до подання, щоб розгляд не зупинявся через довідку, якої бракує.</p></div>
+          <div class="nh-step nh-rv nh-d2"><span class="nh-dot" aria-hidden="true"></span><b>03</b><h3>Діалог зі страховиком</h3><p>Ведемо переписку зі страховиком і аварійним комісаром, перевіряємо розрахунок суми й оскаржуємо необґрунтовані відрахування.</p></div>
+          <div class="nh-step nh-rv nh-d3"><span class="nh-dot" aria-hidden="true"></span><b>04</b><h3>Виплата і регрес</h3><p>Стежимо, щоб гроші надійшли, а якщо вимога прийшла до вас від чужого страховика — допомагаємо з нею розібратися.</p></div>
+        </div>
+        <p class="nh-fine-dark" style="margin-top:40px">Відстоюємо ваші інтереси на підставі умов договору. Рішення про виплату ухвалює і виплату здійснює страхова компанія.</p>
+      </div>
+    </section>
+
+    <section class="lg-out" aria-labelledby="out-title">
+      <div class="nh-wrap">
+        <span class="nh-num nh-rv">Підсумок</span>
+        <h2 id="out-title" class="nh-rv nh-d1">Фактично ми — ваш відділ страхування на аутсорсі, <em class="nh-s">за який ви не платите.</em></h2>
+        <p class="nh-rv nh-d2">Нашу роботу оплачує страхова компанія комісією за укладений договір.</p>
+        <ul class="nh-rv nh-d3"><li>Підбір покриття</li><li>Вичитка договорів</li><li>Супровід полісу</li><li>Допомога з виплатою</li></ul>
+      </div>
+    </section>
+
+    <section class="nh-sec" aria-labelledby="team-title">
+      <div class="nh-wrap">
+        <div class="lg-duo">
+          <div class="lg-dms nh-rv"><span class="lg-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/><path d="M3.2 12h4.3l1.5-3 3 6 1.5-3h7.3"/></svg></span><h3 id="team-title">А для вашої команди — медичне страхування</h3><p>Водії, логісти, складський персонал. Підбираємо і ведемо програму ДМС так само, як логістичну: одна команда, один супровід.</p><a class="nh-link" href="dms.html">Про медичне страхування ↗</a></div>
+          <div class="lg-cta nh-rv nh-d1"><span class="nh-num" style="color:rgba(255,255,255,.6);margin-bottom:4px">Перший крок</span><div class="lg-big">15<small>хвилин</small></div><p>Розкажіть, що й куди ви возите, де зберігаєте і які договори маєте з клієнтами. Скажемо, де бачимо ризики, і чи є сенс рухатися далі.</p><a class="nh-btn" href="/#meeting">Домовитися про розмову <span class="nh-ar" aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </section>
+
 
     <section style="padding:0 0 clamp(64px,8vw,110px)" aria-labelledby="cta-title">
       <div class="nh-wrap">
