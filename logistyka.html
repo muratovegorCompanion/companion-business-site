@@ -71,6 +71,16 @@
     .lg-out ul{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:10px}
     .lg-out li{background:var(--nh-ink);color:#fff;border-radius:999px;padding:10px 16px;font-size:14.5px;font-weight:600}
     .lg-out li::before{content:"✓";color:var(--nh-lime);margin-right:8px}
+    .lg-stages{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:clamp(36px,5vw,56px);counter-reset:st}
+    .lg-stages a{position:relative;display:flex;flex-direction:column;gap:4px;background:var(--nh-paper);border:1px solid var(--nh-line);border-radius:20px;padding:20px 22px 20px;text-decoration:none;color:var(--nh-ink);transition:transform .35s var(--nh-ease),border-color .35s,box-shadow .35s}
+    .lg-stages a:hover{transform:translateY(-4px);border-color:rgba(14,26,51,.25);box-shadow:0 22px 40px -28px rgba(14,26,51,.4)}
+    .lg-stages a:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;translate:0 -50%;width:24px;height:24px;border-radius:50%;background:var(--nh-lime);display:grid;place-items:center;font-size:13px;z-index:1}
+    .lg-stages b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--nh-muted);font-weight:600}
+    .lg-stages span{font-size:20px;font-weight:600;line-height:1.25}
+    .lg-stages small{font-size:14px;color:var(--nh-muted)}
+    .lg-stage{display:flex;align-items:center;gap:12px;font-size:clamp(20px,2vw,26px);margin:0 0 4px}
+    .lg-stage b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:var(--nh-lime);color:var(--nh-ink);border-radius:999px;padding:6px 10px}
+    @media (max-width:860px){.lg-stages{grid-template-columns:1fr}.lg-stages a:not(:last-child)::after{right:50%;top:auto;bottom:-12px;translate:50% 0;content:"↓"}}
   </style>
 </head>
 <body class="business-page logistics-page">
@@ -203,16 +213,21 @@
     <section class="nh-sec nh-process" aria-labelledby="steps-title">
       <div class="nh-wrap">
         <div class="nh-head">
-          <div><span class="nh-num nh-rv">03 / Як ми працюємо</span><h2 id="steps-title" class="nh-rv nh-d1">П’ять кроків від операції до <em class="nh-s">робочої програми.</em></h2></div>
-          <p class="nh-lead nh-rv nh-d2">Той самий порядок, за яким ми ведемо складні складські та транспортні програми.</p>
+          <div><span class="nh-num nh-rv">03 / Як ми працюємо</span><h2 id="steps-title" class="nh-rv nh-d1">Від аналізу ризиків <em class="nh-s">до виплати.</em></h2></div>
+          <p class="nh-lead nh-rv nh-d2">Один процес і одна команда: до підписання, увесь строк договору і тоді, коли стався збиток.</p>
         </div>
-        <div class="nh-steps nh-5">
+        <nav class="lg-stages nh-rv" aria-label="Етапи роботи">
+          <a href="#etap-1"><b>Етап 1</b><span>До підписання</span><small>Аналіз, програма, тендер, вичитка договорів</small></a>
+          <a href="#suprovid"><b>Етап 2</b><span>Увесь строк договору</span><small>Збитки, платежі, зміни, продовження</small></a>
+          <a href="#zbytok"><b>Етап 3</b><span>Коли стався збиток</span><small>Документи, страховик, виплата, регрес</small></a>
+        </nav>
+        <h3 class="lg-stage nh-rv" id="etap-1"><b>Етап 1</b>До підписання</h3>
+        <div class="nh-steps nh-4">
           <div class="nh-rail" aria-hidden="true"><i></i></div>
           <div class="nh-step nh-rv"><span class="nh-dot" aria-hidden="true"></span><b>01</b><h3>Аналіз ризиків</h3><p>Розбираємо маршрути, вантажі, склади, контрагентів і договори — де саме виникає ваша відповідальність.</p></div>
           <div class="nh-step nh-rv nh-d1"><span class="nh-dot" aria-hidden="true"></span><b>02</b><h3>Програма страхування</h3><p>Описуємо, що має бути покрито, з якими лімітами й винятками, і що для вас критично.</p></div>
           <div class="nh-step nh-rv nh-d2"><span class="nh-dot" aria-hidden="true"></span><b>03</b><h3>Тендер</h3><p>Виходимо на страхові та перестрахові компанії, для яких ваш ризик релевантний. Складські ризики беруть не всі.</p></div>
-          <div class="nh-step nh-rv nh-d3"><span class="nh-dot" aria-hidden="true"></span><b>04</b><h3>Перевірка договору</h3><p>Звіряємо остаточний текст із домовленостями до підписання — саме тут з’являється більшість неприємних сюрпризів.</p></div>
-          <div class="nh-step nh-rv nh-d3"><span class="nh-dot" aria-hidden="true"></span><b>05</b><h3>Супровід і врегулювання</h3><p>Ведемо договір увесь строк дії та супроводжуємо збитки, включно з регресними вимогами.</p><p style="margin-top:10px"><a class="nh-link" href="#suprovid">Що входить у супровід ↓</a></p></div>
+          <div class="nh-step nh-rv nh-d3"><span class="nh-dot" aria-hidden="true"></span><b>04</b><h3>Вичитка договорів</h3><p>Звіряємо остаточний текст із домовленостями до підписання — саме тут з’являється більшість неприємних сюрпризів.</p><p style="margin-top:10px"><a class="nh-link" href="#dogovir">Що саме перевіряємо ↓</a></p></div>
         </div>
         <p class="nh-note">Розміщення складських ризиків складніше за типове корпоративне страхування: учасників багато, можлива сума збитку сягає вартості всього комплексу, а частина страхових компаній такі об’єкти не приймає. Конкретні ризики, ліміти, франшизи та виключення визначаються програмою і договором страхування. Вибір страхової компанії залишається за вами — ми показуємо ринок і пояснюємо відмінності.</p>
       </div>
@@ -220,7 +235,7 @@
     <section class="nh-sec" id="dogovir" aria-labelledby="pitfalls-title" style="padding-top:0">
       <div class="nh-wrap nh-split">
         <div class="nh-split-txt">
-          <span class="nh-num nh-rv">Вичитка договорів</span>
+          <span class="nh-num nh-rv">Етап 1 · Вичитка договорів</span>
           <h2 id="pitfalls-title" class="nh-rv nh-d1">Підводні камені знаходимо <em class="nh-s">до підписання.</em></h2>
           <p class="nh-rv nh-d2">Читаємо і страховий договір, і ваші договори із замовниками та перевізниками. Найчастіше питання виникають тут:</p>
           <ul class="nh-checks lg-pit nh-rv nh-d2">
@@ -239,7 +254,7 @@
     <section class="nh-sec" id="suprovid" aria-labelledby="service-title">
       <div class="nh-wrap">
         <div class="nh-head">
-          <div><span class="nh-num nh-rv">04 / Супровід</span><h2 id="service-title" class="nh-rv nh-d1">Після підписання поліс <em class="nh-s">ведемо ми.</em></h2></div>
+          <div><span class="nh-num nh-rv">Етап 2 · Увесь строк договору</span><h2 id="service-title" class="nh-rv nh-d1">Після підписання поліс <em class="nh-s">ведемо ми.</em></h2></div>
           <p class="nh-lead nh-rv nh-d2">Так само, як ми роками супроводжуємо корпоративне медичне страхування: одна команда відповідає за ваш договір увесь строк його дії.</p>
         </div>
         <div class="nh-facts">
@@ -256,7 +271,7 @@
     <section class="nh-sec nh-dark" id="zbytok" aria-labelledby="claims-title">
       <div class="nh-wrap">
         <div class="nh-head">
-          <div><span class="nh-num nh-rv">Коли стався збиток</span><h2 id="claims-title" class="nh-rv nh-d1">Допомагаємо отримати виплату швидко і <em class="nh-s" style="color:var(--nh-lime)">в повному обсязі.</em></h2></div>
+          <div><span class="nh-num nh-rv" style="color:rgba(255,255,255,.6)">Етап 3 · Коли стався збиток</span><h2 id="claims-title" class="nh-rv nh-d1">Допомагаємо отримати виплату швидко і <em class="nh-s" style="color:var(--nh-lime)">в повному обсязі.</em></h2></div>
           <p class="nh-lead nh-rv nh-d2">Найбільше грошей втрачається в перші години: не той акт, немає відмітки в CMR, пропущений строк повідомлення. Тому підключаємося одразу.</p>
         </div>
         <div class="nh-steps nh-4">
