@@ -310,6 +310,8 @@ await cp(join(root, 'sklad-media'), join(output, 'sklad-media'), {recursive:true
 await cp(join(root, 'dms-bizzabo'), join(output, 'dms-bizzabo'), {recursive:true});
 // Сторінка-презентація «Про нас» із роликом: надсилаємо клієнтам посиланням (не в меню й не в sitemap, noindex).
 await cp(join(root, 'pro-nas'), join(output, 'pro-nas'), {recursive:true});
+// Сторінка з роликом для логістичних компаній (не в меню й не в sitemap, noindex).
+await cp(join(root, 'logistyka-rolyk'), join(output, 'logistyka-rolyk'), {recursive:true});
 console.log('Built static Companion site with homepage-exact isolated header geometry.');
 
 // robots.txt і карта сайту: без них пошуковику нема з чого почати обхід.
